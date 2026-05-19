@@ -28,6 +28,7 @@ class TomatoTimer:
 
         self.config = self.load_config()
         self.apply_window_settings()
+        self._setup_dark_theme()
 
         # Timer state
         self.mode = "work"  # work | short_break | long_break
@@ -58,6 +59,45 @@ class TomatoTimer:
 
     def apply_window_settings(self):
         self.root.attributes("-topmost", self.config["always_on_top"])
+
+    # ── Theme ─────────────────────────────────────────────
+
+    def _setup_dark_theme(self):
+        style = ttk.Style()
+        style.theme_use("clam")
+
+        bg = "#1e1e1e"
+        fg = "#ffffff"
+        btn_bg = "#333333"
+        select_bg = "#505050"
+
+        self.root.configure(bg=bg)
+
+        style.configure("TFrame", background=bg)
+        style.configure("TLabel", background=bg, foreground=fg)
+        style.configure("TLabelframe", background=bg, foreground=fg)
+        style.configure("TLabelframe.Label", background=bg, foreground=fg)
+        style.configure(
+            "TButton", background=btn_bg, foreground=fg, bordercolor=btn_bg
+        )
+        style.map("TButton", background=[("active", select_bg)])
+        style.configure(
+            "TSpinbox",
+            background=bg,
+            foreground=fg,
+            fieldbackground=btn_bg,
+            selectbackground=select_bg,
+        )
+        style.map(
+            "TSpinbox",
+            fieldbackground=[("focus", btn_bg)],
+            background=[("focus", bg)],
+        )
+        style.configure("TCheckbutton", background=bg, foreground=fg)
+        style.configure("TProgressbar", background="#4CAF50", troughcolor=bg)
+        style.configure(
+            "StatusBar.TLabel", background=bg, foreground=fg, relief="sunken"
+        )
 
     # ── UI ────────────────────────────────────────────────
 
@@ -107,12 +147,12 @@ class TomatoTimer:
 
         # ── Session info ──
         self.session_label = ttk.Label(
-            main, text="", font=("Segoe UI", 11), foreground="#555"
+            main, text="", font=("Segoe UI", 11), foreground="#aaa"
         )
         self.session_label.pack(pady=(4, 2))
 
         self.completed_label = ttk.Label(
-            main, text="", font=("Segoe UI", 11), foreground="#555"
+            main, text="", font=("Segoe UI", 11), foreground="#aaa"
         )
         self.completed_label.pack(pady=(0, 12))
 
@@ -159,7 +199,7 @@ class TomatoTimer:
 
         # ── Status bar ──
         self.status_bar = ttk.Label(
-            self.root, text="就绪", relief="sunken", anchor="w"
+            self.root, text="就绪", style="StatusBar.TLabel", anchor="w"
         )
         self.status_bar.pack(side="bottom", fill="x")
 
@@ -249,7 +289,7 @@ class TomatoTimer:
         }
         self.mode_label.config(text=mode_names.get(self.mode, ""))
 
-        color = {"work": "#e74c3c", "short_break": "#27ae60", "long_break": "#2ecc71"}
+        color = {"work": "#ff6b6b", "short_break": "#51cf66", "long_break": "#69db7c"}
         self.timer_label.config(foreground=color.get(self.mode, "#333"))
 
         self.session_label.config(
