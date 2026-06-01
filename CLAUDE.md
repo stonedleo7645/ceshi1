@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Global Rules
+
+- **始终使用中文回答** — 无论用户用什么语言提问，所有回复必须用中文。
+
 ## Project Overview
 
 桌面番茄时钟 (Desktop Pomodoro Timer) — 基于 Python tkinter 的桌面应用。
